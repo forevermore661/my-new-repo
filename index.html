@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVA 的个人博客 — 记录代码、设计与对技术的思考。">
+  <meta name="theme-color" content="#060914">
+  <title>NOVA.DEV — 科技探索者的个人博客</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- 导航栏 -->
+  <header class="site-header" id="header">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" data-text="NOVA.DEV">NOVA<span>.DEV</span></a>
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav-link active">首页</a>
+        <a href="#posts" class="nav-link">文章</a>
+        <a href="#projects" class="nav-link">项目</a>
+        <a href="#about" class="nav-link">关于</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn--ghost btn--sm" href="https://github.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首页 Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="status-badge reveal">
+            <span class="status-dot"></span>
+            当前状态 · 接受新的合作与挑战
+          </div>
+          <h1 class="hero-title reveal" style="--d:.08s">
+            <span class="line">你好，我是 <span class="gradient-text">NOVA</span></span>
+            <span class="line">一名 <span class="typing-wrap"><span id="typing">创意开发者</span><span class="cursor">_</span></span></span>
+          </h1>
+          <p class="hero-desc reveal" style="--d:.16s">
+            热爱代码、设计与一切酷炫的技术。在这里记录我的思考、实践与踩坑日常 —— 保持好奇，持续构建。
+          </p>
+          <div class="hero-actions reveal" style="--d:.24s">
+            <a href="#posts" class="btn btn--primary">
+              探索文章
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#about" class="btn btn--outline">了解更多</a>
+          </div>
+          <div class="hero-stats reveal" style="--d:.32s">
+            <div class="stat"><strong data-count="128">0</strong><span>篇技术文章</span></div>
+            <div class="stat"><strong data-count="42">0</strong><span>开源项目</span></div>
+            <div class="stat"><strong data-count="6">0</strong><span>年开发经验</span></div>
+          </div>
+        </div>
+
+        <!-- 终端窗口 -->
+        <div class="hero-visual reveal" style="--d:.2s">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+              <span class="terminal-title">nova@portfolio: ~/blog</span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt">➜</span> <span class="path">~</span> whoami</p>
+              <p class="output">NOVA <span class="muted">// 全栈开发者 &amp; 设计爱好者</span></p>
+              <p class="blank"><span class="prompt">➜</span> <span class="path">~</span> cat skills.json</p>
+              <pre class="code-block">{
+  <span class="key">"frontend"</span>: [<span class="str">"React"</span>, <span class="str">"Vue"</span>, <span class="str">"TypeScript"</span>],
+  <span class="key">"backend"</span>:  [<span class="str">"Node.js"</span>, <span class="str">"Python"</span>, <span class="str">"Go"</span>],
+  <span class="key">"creative"</span>: [<span class="str">"UI/UX"</span>, <span class="str">"3D"</span>, <span class="str">"Motion"</span>],
+  <span class="key">"coffee"</span>:   <span class="num">999</span>
+}</pre>
+              <p class="blank"><span class="prompt">➜</span> <span class="path">~</span> <span class="type-cmd" id="typeCmd"></span><span class="cursor">▋</span></p>
+            </div>
+          </div>
+          <div class="floating-card floating-card--1">
+            <span class="fc-icon">⚡</span>
+            <div><small>构建中</small><strong>Next.js 项目</strong></div>
+          </div>
+          <div class="floating-card floating-card--2">
+            <span class="fc-icon fc-icon--green">●</span>
+            <div><small>服务器状态</small><strong>全部在线</strong></div>
+          </div>
+        </div>
+      </div>
+      <a href="#posts" class="scroll-hint" aria-label="向下滚动"><span></span></a>
+    </section>
+
+    <!-- 文章 -->
+    <section class="section" id="posts">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">// LATEST_WRITES</span>
+            <h2 class="section-title">最新<span class="gradient-text">文章</span></h2>
+            <p class="section-sub">关于技术、设计与成长的持续记录</p>
+          </div>
+          <a href="#" class="view-all">查看全部 <span>→</span></a>
+        </div>
+        <div class="post-grid" id="postGrid">
+          <!-- 文章卡片由 JS 渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目 -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">// SELECTED_WORK</span>
+            <h2 class="section-title">精选<span class="gradient-text">项目</span></h2>
+            <p class="section-sub">把想法变成真实可用的产品</p>
+          </div>
+        </div>
+        <div class="project-grid" id="projectGrid">
+          <!-- 项目卡片由 JS 渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <span class="eyebrow">// ABOUT_ME</span>
+          <h2 class="section-title">关于<span class="gradient-text">我</span></h2>
+          <p class="about-lead">我是一名的全栈开发者，喜欢用技术解决真实问题，也享受把复杂东西做得简单优雅的过程。</p>
+          <p class="about-body">从前端交互到后端架构，从像素级还原到自动化流水线，我始终相信好的工程既是科学也是艺术。工作之余，我会写博客、做开源、折腾各种新工具。</p>
+          <div class="skill-list">
+            <div class="skill"><div class="skill-head"><span>前端开发</span><em>95%</em></div><div class="skill-bar"><i style="--w:95%"></i></div></div>
+            <div class="skill"><div class="skill-head"><span>后端 &amp; 架构</span><em>88%</em></div><div class="skill-bar"><i style="--w:88%"></i></div></div>
+            <div class="skill"><div class="skill-head"><span>UI/UX 设计</span><em>82%</em></div><div class="skill-bar"><i style="--w:82%"></i></div></div>
+            <div class="skill"><div class="skill-head"><span> DevOps &amp; 云</span><em>78%</em></div><div class="skill-bar"><i style="--w:78%"></i></div></div>
+          </div>
+        </div>
+        <div class="about-visual reveal" style="--d:.12s">
+          <div class="profile-card">
+            <div class="profile-top">
+              <div class="avatar">N</div>
+              <div><h3>NOVA</h3><p>Full-stack Developer</p></div>
+            </div>
+            <div class="profile-tags">
+              <span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Go</span><span>Figma</span><span>Docker</span>
+            </div>
+            <div class="profile-quote">"Stay hungry, stay building."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-card reveal">
+          <span class="eyebrow">// LET'S_TALK</span>
+          <h2>有想法？<span class="gradient-text">一起创造点什么</span></h2>
+          <p>无论是项目合作、技术交流，还是只是想打个招呼，我都乐意听听。</p>
+          <div class="cta-actions">
+            <a href="mailto:hello@example.com" class="btn btn--primary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              发邮件给我
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="btn btn--outline">访问我的 GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">NOVA<span>.DEV</span></a>
+        <p>用代码记录思考，用创作保持热爱。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">首页</a><a href="#posts">文章</a><a href="#projects">项目</a><a href="#about">关于</a><a href="#contact">联系</a>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> NOVA.DEV · Built with ❤️ &amp; deployed on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- 文章阅读弹窗 -->
+  <div class="modal" id="articleModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="文章阅读">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="关闭">✕</button>
+      <div class="modal-content" id="articleContent"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
